@@ -1,0 +1,67 @@
+name: PostgreSQL Persistence & Multi-Instance CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  postgres-test:
+    name: PostgreSQL 15 Integration & Multi-Instance Validation
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_USER: plana_ci_user
+          POSTGRES_PASSWORD: plana_ci_secret_password_32
+          POSTGRES_DB: plana_ci_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run fast unit tests (Isolated from PostgreSQL)
+        run: npm run test:unit
+
+      - name: Run PostgreSQL Integration Tests
+        env:
+          DATABASE_URL: postgresql://plana_ci_user:plana_ci_secret_password_32@localhost:5432/plana_ci_db
+          PLANA_PERSISTENCE_BACKEND: postgres
+          NODE_ENV: test
+          ADMIN_API_KEY: plana_ci_admin_secret_key_32chars
+        run: npm run test:postgres
+
+      - name: Run Multi-Instance Concurrency Tests
+        env:
+          DATABASE_URL: postgresql://plana_ci_user:plana_ci_secret_password_32@localhost:5432/plana_ci_db
+          PLANA_PERSISTENCE_BACKEND: postgres
+          NODE_ENV: test
+        run: npm run test:multi-instance
+
+      - name: Build Production Bundle
+        run: npm run build
+
+      - name: Verify Client / Server Bundle Separation
+        run: npm run test:bundle
+
+      - name: Typecheck
+        run: npm run lint

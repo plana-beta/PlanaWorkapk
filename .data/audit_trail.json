@@ -1,0 +1,117 @@
+{
+  "audit-adapt-reject-1793895163137-zr8m": {
+    "id": "audit-adapt-reject-1793895163137-zr8m",
+    "athleteId": "athlete-alpha",
+    "timestamp": "2026-11-05T16:12:43.137Z",
+    "eventType": "PROPOSAL_REJECTED",
+    "resourceType": "proposal",
+    "resourceId": "prop-adapt-int-plan-keep-1793895163135",
+    "action": "REJECT_ADAPTIVE_PROPOSAL",
+    "status": "SUCCESS",
+    "details": {
+      "reason": "Je me sens capable de la faire"
+    }
+  },
+  "audit-adapt-accept-1793895163140-51eh": {
+    "id": "audit-adapt-accept-1793895163140-51eh",
+    "athleteId": "athlete-alpha",
+    "timestamp": "2026-11-05T16:12:43.140Z",
+    "eventType": "PROPOSAL_ACCEPTED",
+    "resourceType": "proposal",
+    "resourceId": "prop-adapt-vol-plan-to-adapt-1793895163139",
+    "action": "ACCEPT_ADAPTIVE_PROPOSAL",
+    "status": "SUCCESS",
+    "details": {}
+  },
+  "audit-plan-commit-1793895163146-x9mt": {
+    "id": "audit-plan-commit-1793895163146-x9mt",
+    "athleteId": "athlete-alpha",
+    "timestamp": "2026-11-05T16:12:43.146Z",
+    "eventType": "PLAN_VERSION_MUTATED",
+    "resourceType": "planning",
+    "action": "COMMIT_PLAN_VERSION",
+    "status": "SUCCESS",
+    "details": {
+      "version": 1,
+      "fingerprint": "fp-325aed5e-1",
+      "workoutsCount": 1,
+      "mutatedBy": "EXECUTE_ADAPTIVE_prop-adapt-vol-plan-to-adapt-1793895163139"
+    }
+  },
+  "audit-adapt-exec-1793895163147-jpfu": {
+    "id": "audit-adapt-exec-1793895163147-jpfu",
+    "athleteId": "athlete-alpha",
+    "timestamp": "2026-11-05T16:12:43.145Z",
+    "eventType": "PROPOSAL_EXECUTED",
+    "resourceType": "proposal",
+    "resourceId": "prop-adapt-vol-plan-to-adapt-1793895163139",
+    "action": "EXECUTE_ADAPTIVE_PROPOSAL",
+    "status": "SUCCESS",
+    "details": {
+      "decisionId": "dec-adapt-1793895163145",
+      "targetWorkoutId": "plan-to-adapt"
+    }
+  },
+  "audit-adapt-accept-1793895163151-2tez": {
+    "id": "audit-adapt-accept-1793895163151-2tez",
+    "athleteId": "athlete-alpha",
+    "timestamp": "2026-11-05T16:12:43.150Z",
+    "eventType": "PROPOSAL_ACCEPTED",
+    "resourceType": "proposal",
+    "resourceId": "prop-adapt-vol-plan-idem-1793895163149",
+    "action": "ACCEPT_ADAPTIVE_PROPOSAL",
+    "status": "SUCCESS",
+    "details": {}
+  },
+  "audit-plan-commit-1793895163154-lhir": {
+    "id": "audit-plan-commit-1793895163154-lhir",
+    "athleteId": "athlete-alpha",
+    "timestamp": "2026-11-05T16:12:43.154Z",
+    "eventType": "PLAN_VERSION_MUTATED",
+    "resourceType": "planning",
+    "action": "COMMIT_PLAN_VERSION",
+    "status": "SUCCESS",
+    "details": {
+      "version": 2,
+      "fingerprint": "fp-33fabbab-1",
+      "workoutsCount": 1,
+      "mutatedBy": "EXECUTE_ADAPTIVE_prop-adapt-vol-plan-idem-1793895163149"
+    }
+  },
+  "audit-adapt-exec-1793895163155-7zsi": {
+    "id": "audit-adapt-exec-1793895163155-7zsi",
+    "athleteId": "athlete-alpha",
+    "timestamp": "2026-11-05T16:12:43.153Z",
+    "eventType": "PROPOSAL_EXECUTED",
+    "resourceType": "proposal",
+    "resourceId": "prop-adapt-vol-plan-idem-1793895163149",
+    "action": "EXECUTE_ADAPTIVE_PROPOSAL",
+    "status": "SUCCESS",
+    "details": {
+      "decisionId": "dec-adapt-1793895163153",
+      "targetWorkoutId": "plan-idem"
+    }
+  },
+  "audit-adapt-accept-1793895163159-a1g5": {
+    "id": "audit-adapt-accept-1793895163159-a1g5",
+    "athleteId": "athlete-alpha",
+    "timestamp": "2026-11-05T16:12:43.159Z",
+    "eventType": "PROPOSAL_ACCEPTED",
+    "resourceType": "proposal",
+    "resourceId": "prop-adapt-int-plan-concurrent-1793895163158",
+    "action": "ACCEPT_ADAPTIVE_PROPOSAL",
+    "status": "SUCCESS",
+    "details": {}
+  },
+  "audit-adapt-accept-1793895163161-rsap": {
+    "id": "audit-adapt-accept-1793895163161-rsap",
+    "athleteId": "athlete-alpha",
+    "timestamp": "2026-11-05T16:12:43.161Z",
+    "eventType": "PROPOSAL_ACCEPTED",
+    "resourceType": "proposal",
+    "resourceId": "prop-adapt-vol-plan-rollback-1793895163161",
+    "action": "ACCEPT_ADAPTIVE_PROPOSAL",
+    "status": "SUCCESS",
+    "details": {}
+  }
+}
